@@ -1,0 +1,19 @@
+﻿# Smart Student Grades Management - UI Structure
+
+## Application Architecture
+- **Brand**: Aster Academy Student Portal
+- **Layout**: Sidebar navigation + Main content area
+- **Theme**: Modern with dark/light mode support
+- **Language**: English/Arabic support
+
+## Main Navigation Sections:
+1. Overview (Dashboard)
+2. Students & Grades
+3. Analytics
+
+## UI Components:
+- Responsive grid layout
+- DataGrid for student records
+- Real-time search/filter
+- Performance metrics
+- Subject-wise analysis

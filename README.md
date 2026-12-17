@@ -127,60 +127,157 @@ The application uses SQLite with the following main entities:
 - **Grades**: Grade records linked to students and subjects
 - **Subjects**: Subject listings
 
-## 📸 Screenshots
+## 📸 UI Overview
 
-### 1. Main Dashboard
-The main application window displaying the student management interface with grade overview.
+### Application Interface
 
-![Main Dashboard](./Screenshots/01_main_dashboard.png)
+The Smart Student Grades Management system features a modern, professional interface built with WPF, designed for educational institutions.
 
-**Features shown:**
-- Student list view with quick access to records
-- Summary statistics and overview
-- Navigation menu for different sections
-- Quick action buttons for common operations
+#### **Main Application Window**
+```
+┌─────────────────────────────────────────────────────────┐
+│  Gradebook · Student Success                      ☐ ☐ ✕ │
+├──────────────┬──────────────────────────────────────────┤
+│              │                                           │
+│  ASTER       │        Main Content Area                 │
+│  ACADEMY     │        (Dashboard/Students/Analytics)   │
+│              │                                           │
+│  MENU        │  - DataGrid with student records         │
+│  ◫ Overview  │  - Performance metrics                   │
+│  ♙ Students  │  - Real-time search & filter             │
+│  ▥ Analytics │  - Grade management tools                │
+│              │                                           │
+│  Need a hand?│                                           │
+│  Saved on    │                                           │
+│  this device │                                           │
+│              │                                           │
+└──────────────┴──────────────────────────────────────────┘
+```
+
+#### **Key UI Sections**
+
+### 1. **Dashboard / Overview**
+- **Layout**: Main content area with student performance summary
+- **Components**:
+  - Student count and statistics
+  - Performance overview by subject
+  - Quick access to recent grades
+  - Navigation to other sections
+
+**Visual Elements:**
+```
+┌─ Dashboard ─────────────────────────────┐
+│                                         │
+│  Total Students: [Count]                │
+│  Avg Performance: [Percentage]          │
+│                                         │
+│  Subject Performance Summary:           │
+│  ┌─────────────────────────────────┐   │
+│  │ Subject    │ Avg Grade │ Count  │   │
+│  ├────────────┼───────────┼────────┤   │
+│  │ Math       │   85%     │   45   │   │
+│  │ English    │   78%     │   45   │   │
+│  │ Science    │   82%     │   45   │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+└─────────────────────────────────────────┘
+```
 
 ---
 
-### 2. Grade Entry Form
-Interface for entering and updating student grades across different subjects.
+### 2. **Students & Grades**
+- **Layout**: Tabbed interface with student list and grade entry
+- **Components**:
+  - Student DataGrid with sortable columns
+  - Real-time search functionality
+  - Grade input forms
+  - Subject-wise grade tracking
+  - Add/Edit/Delete operations
 
-![Grade Entry Form](./Screenshots/02_grade_entry_form.png)
-
-**Features shown:**
-- Subject selection dropdown
-- Grade input fields with validation
-- Real-time calculation of averages
-- Save and cancel buttons for grade management
-- Subject-wise grade tracking
+**Visual Elements:**
+```
+┌─ Students & Grades ─────────────────────┐
+│                                         │
+│ [Search Box: Search students...]        │
+│                                         │
+│ ┌─────────────────────────────────┐   │
+│ │ Name      │ ID   │ Grade Avg   │   │
+│ ├───────────┼──────┼─────────────┤   │
+│ │ Ahmed Fad │ 001  │   85%       │   │
+│ │ Sara Noor │ 002  │   92%       │   │
+│ │ Omar Khan │ 003  │   78%       │   │
+│ │ Layla Ali │ 004  │   88%       │   │
+│ └─────────────────────────────────┘   │
+│                                         │
+│ [Add Student] [Edit] [Delete] [Refresh]│
+│                                         │
+└─────────────────────────────────────────┘
+```
 
 ---
 
-### 3. Performance Analytics
-Comprehensive analytics dashboard showing student performance trends and comparisons.
+### 3. **Analytics Dashboard**
+- **Layout**: Performance analysis and reporting
+- **Components**:
+  - Subject-wise performance charts
+  - Student comparison graphs
+  - Performance trends
+  - Statistical summaries
+  - Export capabilities
 
-![Performance Analytics](./Screenshots/03_performance_analytics.png)
-
-**Features shown:**
-- Performance charts and graphs
-- Subject-wise comparison
-- Student performance trends
-- Statistical summaries
-- Export functionality for reports
+**Visual Elements:**
+```
+┌─ Analytics ─────────────────────────────┐
+│                                         │
+│  Performance Distribution by Subject:   │
+│                                         │
+│  Math        ████████████░░░░ 85%      │
+│  English     ██████████░░░░░░░░ 78%    │
+│  Science     ███████████░░░░░░ 82%     │
+│  History     ████████████░░░░░ 84%     │
+│  Physics     ██████████░░░░░░░░ 76%    │
+│                                         │
+│  Top Performers:                        │
+│  1. Sara Noor .............. 92%        │
+│  2. Ahmed Fad .............. 85%        │
+│  3. Layla Ali .............. 88%        │
+│                                         │
+│  [Export Report] [Print] [Filter]      │
+│                                         │
+└─────────────────────────────────────────┘
+```
 
 ---
 
-### 4. Student Details
-Detailed view of individual student records with complete grade history.
+## 🎨 Application Features
 
-![Student Details](./Screenshots/04_student_details.png)
+### **User Interface**
+- 🎯 **Sidebar Navigation**: Easy access to all major sections
+- 🌙 **Dark/Light Mode**: Theme switching for user preference
+- 🌍 **Bilingual Support**: English and Arabic language options
+- 📱 **Responsive Design**: Adapts to different window sizes
+- 🎨 **Modern Styling**: Clean, professional color scheme with accent highlights
 
-**Features shown:**
-- Complete student information
-- Grade history by subject
-- Performance metrics
-- Subject-wise breakdown
-- Actions for editing or updating records
+### **Student Management**
+- 📋 **Student List**: View all students with quick stats
+- 🔍 **Search & Filter**: Real-time search functionality
+- ✏️ **Edit Records**: Update student information easily
+- ➕ **Add Students**: Quick student registration
+- 🗑️ **Remove Records**: Delete student records with confirmation
+
+### **Grade Management**
+- 📊 **Grade Entry**: Subject-wise grade input
+- 🔄 **Auto-calculation**: Automatic average calculations
+- 📈 **Performance Tracking**: Real-time grade updates
+- 💾 **Local Storage**: All data saved in SQLite database
+- 📋 **Grade History**: View complete grade records
+
+### **Analytics & Reporting**
+- 📉 **Performance Charts**: Visual representation of grades
+- 🏆 **Top Performers**: Identify high-achieving students
+- 📊 **Subject Analysis**: Performance breakdown by subject
+- 📈 **Trend Analysis**: Track performance over time
+- 📄 **Export Reports**: Generate and export reports
 
 ## 🧪 Testing
 
