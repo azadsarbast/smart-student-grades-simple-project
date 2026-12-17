@@ -1,0 +1,237 @@
+﻿<Window x:Class="Smart_Student_Grades_Management.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Gradebook · Student Success" Height="820" Width="1280"
+        MinHeight="620" MinWidth="900" WindowStartupLocation="CenterScreen"
+        WindowState="Maximized" WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        Background="{DynamicResource AppBackgroundBrush}" FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46" />
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavBorder" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NavBorder" Property="Background" Value="{DynamicResource AccentSoftBrush}" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="NavBorder" Property="Opacity" Value="0.8" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="18,11" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SoftButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="MetricCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="RowBackground" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="None" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="RowHeight" Value="56" />
+            <Setter Property="ColumnHeaderHeight" Value="44" />
+            <Setter Property="SelectionUnit" Value="FullRow" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="ContentRoot" Background="{DynamicResource AppBackgroundBrush}" FlowDirection="LeftToRight">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="238" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid Margin="20,24,20,20">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="30" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="42" Height="42" CornerRadius="13" Background="{DynamicResource AccentBrush}">
+                        <TextBlock Text="A" Foreground="White" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="BrandTitle" Text="Aster Academy" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="BrandSubtitle" Text="STUDENT PORTAL" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="MenuCaption" Grid.Row="2" Text="MENU" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="10,0,0,10" />
+                <StackPanel Grid.Row="3" Margin="0,24,0,0">
+                    <Button x:Name="DashboardNav" Style="{StaticResource NavButtonStyle}" Click="DashboardNav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◫" FontSize="18" Width="28"/><TextBlock x:Name="DashboardNavText" Text="Overview" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="StudentsNav" Style="{StaticResource NavButtonStyle}" Click="StudentsNav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="♙" FontSize="18" Width="28"/><TextBlock x:Name="StudentsNavText" Text="Students &amp; grades" VerticalAlignment="Center"/></StackPanel></Button>
+                    <Button x:Name="AnalyticsNav" Style="{StaticResource NavButtonStyle}" Click="AnalyticsNav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▥" FontSize="18" Width="28"/><TextBlock x:Name="AnalyticsNavText" Text="Analytics" VerticalAlignment="Center"/></StackPanel></Button>
+                </StackPanel>
+                <Border Grid.Row="4" Background="{DynamicResource SurfaceAltBrush}" CornerRadius="14" Padding="14">
+                    <StackPanel>
+                        <TextBlock x:Name="SupportLabel" Text="Need a hand?" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="SupportHint" Text="Your gradebook is saved securely on this device." TextWrapping="Wrap" FontSize="11" LineHeight="17" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="76" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="32,0,34,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Breadcrumb" Text="Workspace  /  Overview" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="LanguageButton" Content="عربي" Style="{StaticResource SoftButtonStyle}" Padding="13,9" Click="LanguageButton_Click" Margin="0,0,10,0" />
+                        <Button x:Name="ThemeButton" Content="☾  Dark mode" Style="{StaticResource SoftButtonStyle}" Padding="13,9" Click="ThemeButton_Click" />
+                        <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource AccentSoftBrush}" Margin="18,0,8,0"><TextBlock Text="AD" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                        <StackPanel VerticalAlignment="Center"><TextBlock x:Name="AdminName" Text="Administrator" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="AdminRole" Text="ACADEMIC STAFF" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/></StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid x:Name="DashboardContentGrid" Margin="24,20,24,24">
+                    <Grid x:Name="DashboardView">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,24">
+                                <StackPanel><TextBlock x:Name="WelcomeTitle" Text="Good afternoon, Alex 👋" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="WelcomeSubtitle" Text="Here’s what’s happening with your students today." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,7,0,0"/></StackPanel>
+                                <Button x:Name="DashboardAddButton" Content="＋  Add student" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddStudent_Click"/>
+                            </Grid>
+                            <UniformGrid x:Name="MetricsGrid" Columns="4" Margin="0,0,0,24">
+                                <Border Style="{StaticResource MetricCardStyle}" Margin="0,0,12,0"><StackPanel><TextBlock x:Name="StudentsMetricLabel" Text="TOTAL STUDENTS" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock Text="{Binding StudentCount}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,12,0,5"/><TextBlock x:Name="StudentsMetricHint" Text="Active student profiles" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/></StackPanel></Border>
+                                <Border Style="{StaticResource MetricCardStyle}" Margin="4,0,8,0"><StackPanel><TextBlock x:Name="AverageMetricLabel" Text="AVERAGE SCORE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><StackPanel Orientation="Horizontal" Margin="0,12,0,5"><TextBlock Text="{Binding AverageScore, StringFormat={}{0:F1}}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock Text="%" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="3,0,0,5"/></StackPanel><TextBlock x:Name="AverageMetricHint" Text="Across all recorded grades" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/></StackPanel></Border>
+                                <Border Style="{StaticResource MetricCardStyle}" Margin="8,0,4,0"><StackPanel><TextBlock x:Name="PassingMetricLabel" Text="PASSING RATE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><StackPanel Orientation="Horizontal" Margin="0,12,0,5"><TextBlock Text="{Binding PassingRate}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock Text="%" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Bottom" Margin="3,0,0,5"/></StackPanel><TextBlock x:Name="PassingMetricHint" Text="Students scoring 60 or above" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/></StackPanel></Border>
+                                <Border Style="{StaticResource MetricCardStyle}" Margin="12,0,0,0"><StackPanel><TextBlock x:Name="AtRiskMetricLabel" Text="NEEDS ATTENTION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock Text="{Binding AtRiskCount}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource DangerBrush}" Margin="0,12,0,5"/><TextBlock x:Name="AtRiskMetricHint" Text="Scores below 60%" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/></StackPanel></Border>
+                            </UniformGrid>
+                            <Grid x:Name="InsightsGrid">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.55*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+                                <Border x:Name="RecentGradesCard" Grid.Row="0" Grid.Column="0" Style="{StaticResource MetricCardStyle}" Margin="0,0,12,0">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,18"><StackPanel><TextBlock x:Name="RecentTitle" Text="Recent grades" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="RecentSubtitle" Text="The latest activity from your classroom" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/></StackPanel><Button x:Name="ViewAllButton" Content="View all →" Style="{StaticResource SoftButtonStyle}" Padding="12,7" HorizontalAlignment="Right" Click="StudentsNav_Click"/></Grid>
+                                        <DataGrid ItemsSource="{Binding Students}" Height="400" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsReadOnly="True" RowHeight="54" AlternationCount="10000" SelectionMode="Single">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn x:Name="RecentStudentColumn" Header="Student" Binding="{Binding Name}" Width="*"/>
+                                                <DataGridTextColumn x:Name="RecentSubjectColumn" Header="Subject" Binding="{Binding Subject}" Width="*"/>
+                                                <DataGridTextColumn x:Name="RecentScoreColumn" Header="Score" Binding="{Binding Score, StringFormat={}{0:F0}%}" Width="80"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="SubjectPerformanceCard" Grid.Row="0" Grid.Column="1" Style="{StaticResource MetricCardStyle}" Margin="12,0,0,0">
+                                    <StackPanel><TextBlock x:Name="SubjectTitle" Text="Subject performance" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="SubjectSubtitle" Text="Average score by subject" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20"/>
+                                        <ItemsControl ItemsSource="{Binding Subjects}"><ItemsControl.ItemTemplate><DataTemplate><StackPanel Margin="0,0,0,17"><Grid Margin="0,0,0,7"><TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock Text="{Binding Average, StringFormat={}{0:F0}%}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/></Grid><ProgressBar Value="{Binding Average}" Maximum="100" Height="7" BorderThickness="0" Background="{DynamicResource SurfaceAltBrush}" Foreground="{DynamicResource AccentBrush}"/><TextBlock Text="{Binding StudentCount, StringFormat={}{0} grade entries}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0"/></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="StudentsView" Visibility="Collapsed">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <Grid Margin="0,0,0,22"><StackPanel><TextBlock x:Name="StudentsPageTitle" Text="Students &amp; grades" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="StudentsPageSubtitle" Text="Manage student records and keep every grade in one place." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,7,0,0"/></StackPanel><Button x:Name="AddGradeButton" Content="＋  Add student / grade" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddStudent_Click"/></Grid>
+                        <Grid Grid.Row="1" Margin="0,0,0,16"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="SearchBox" Width="320" HorizontalAlignment="Left" TextChanged="SearchBox_TextChanged"/><TextBlock x:Name="SearchHint" Text="Search students, subjects or classes…" Foreground="{DynamicResource TextSecondaryBrush}" IsHitTestVisible="False" Margin="13,0,0,0" VerticalAlignment="Center"/><Button x:Name="EditButton" Grid.Column="1" Content="Edit selected" Style="{StaticResource SoftButtonStyle}" Margin="0,0,8,0" Click="EditStudent_Click"/><Button x:Name="DeleteButton" Grid.Column="2" Content="Delete" Style="{StaticResource SoftButtonStyle}" Foreground="{DynamicResource DangerBrush}" Click="DeleteStudent_Click"/></Grid>
+                        <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="14" Padding="8"><DataGrid x:Name="StudentsGrid" ItemsSource="{Binding Students}" SelectionChanged="StudentsGrid_SelectionChanged" MouseDoubleClick="StudentsGrid_MouseDoubleClick" AlternationCount="2">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn x:Name="CodeColumn" Header="Student ID" Binding="{Binding StudentCode}" Width="105"/>
+                                <DataGridTextColumn x:Name="NameColumn" Header="Student" Binding="{Binding Name}" Width="1.4*"/>
+                                <DataGridTextColumn x:Name="ClassColumn" Header="Class" Binding="{Binding ClassName}" Width="1*"/>
+                                <DataGridTextColumn x:Name="SubjectColumn" Header="Subject" Binding="{Binding Subject}" Width="1.1*"/>
+                                <DataGridTemplateColumn x:Name="ScoreColumn" Header="Score" Width="105"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Score, StringFormat={}{0:F0}%}" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                <DataGridTemplateColumn x:Name="StatusColumn" Header="Status" Width="120"><DataGridTemplateColumn.CellTemplate><DataTemplate><Border CornerRadius="10" Padding="9,5" HorizontalAlignment="Left" Background="{DynamicResource AccentSoftBrush}"><TextBlock Text="{Binding Status}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/></Border></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid></Border>
+                    </Grid>
+
+                    <Grid x:Name="AnalyticsView" Visibility="Collapsed">
+                        <StackPanel><TextBlock x:Name="AnalyticsTitle" Text="Learning insights" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="AnalyticsSubtitle" Text="A quick look at performance across your gradebook." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,7,0,24"/><UniformGrid Columns="3" Margin="0,0,0,24"><Border Style="{StaticResource MetricCardStyle}" Margin="0,0,10,0"><StackPanel><TextBlock x:Name="AnalyticsGradesLabel" Text="GRADE ENTRIES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock Text="{Binding GradeCount}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,12,0,0"/></StackPanel></Border><Border Style="{StaticResource MetricCardStyle}" Margin="5,0"><StackPanel><TextBlock x:Name="AnalyticsAverageLabel" Text="OVERALL AVERAGE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock Text="{Binding AverageScore, StringFormat={}{0:F1}%}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" Margin="0,12,0,0"/></StackPanel></Border><Border Style="{StaticResource MetricCardStyle}" Margin="10,0,0,0"><StackPanel><TextBlock x:Name="AnalyticsAttentionLabel" Text="NEEDS SUPPORT" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"/><TextBlock Text="{Binding AtRiskCount}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource DangerBrush}" Margin="0,12,0,0"/></StackPanel></Border></UniformGrid><Border Style="{StaticResource MetricCardStyle}"><StackPanel><TextBlock x:Name="AnalyticsSubjectsTitle" Text="Performance by subject" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/><TextBlock x:Name="AnalyticsSubjectsSubtitle" Text="Subject averages are calculated from each recorded grade." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,5,0,22"/><ItemsControl ItemsSource="{Binding Subjects}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="55"/></Grid.ColumnDefinitions><TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/><ProgressBar Grid.Column="1" Value="{Binding Average}" Maximum="100" Height="10" VerticalAlignment="Center" BorderThickness="0" Background="{DynamicResource SurfaceAltBrush}" Foreground="{DynamicResource AccentBrush}"/><TextBlock Grid.Column="2" Text="{Binding Average, StringFormat={}{0:F0}%}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border></StackPanel>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,176 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options directory
+.vs/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Rider
+.idea/
+*.sln.iml
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Project Properties
+*.csproj.user
+*.vbproj.user
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+.nuget/
+
+# Local NuGet repository
+packages/
+
+# NcrunchTemp
+_NCrunch_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web workbench (sass)
+.sass-cache/
+
+# Installshield output folder
+[Ee]xpress/
+
+# DocProject is a documentation generator add-in
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+# Click-Once directory
+publish/
+
+# Publish Web Output
+[Pp]ublish[Rr]esults/
+*.azurePubxml
+
+# Windows Installer Files
+*.msi
+*.msp
+*.msix
+*.msm
+*.mst
+*.ldf
+*.ldf
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# SQLite Database Files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Application Configuration
+appsettings.Development.json
+appsettings.Production.json
+local.settings.json
+
+# Environment Files
+.env
+.env.local
+.env.*.local
+
+# IDE Specific Files
+.vscode/settings.json
+.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+
+# Project-specific build artifacts
+*.dll
+*.exe
+*.pdb
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# VS Solution User Options File
+*.sln.user
+
+# Resharper cache
+_Resharper*/
+
+# Team Explorer cache
+.tfs/
+
+# Windows Installer Files
+*.wixobj
+*.wixpdb
+
+# Misc
+*.log
+.classpath
+.project
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+# BeatPulse healthcheck temp database 
+healthchecksdb
+
+# Rider
+#  JetBrains specific files
+.idea/
+*.sln.iml
+out/
+
+# Assembly version info (auto-generated)
+Properties/AssemblyInfo.cs
