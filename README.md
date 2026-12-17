@@ -129,21 +129,58 @@ The application uses SQLite with the following main entities:
 
 ## 📸 Screenshots
 
-> *Screenshots section - Add your application screenshots here*
+### 1. Main Dashboard
+The main application window displaying the student management interface with grade overview.
 
-```
-1. Main Dashboard
-   [Screenshot: Main application window showing student list]
+![Main Dashboard](./Screenshots/01_main_dashboard.png)
 
-2. Grade Entry Form
-   [Screenshot: Grade entry interface with subject selection]
+**Features shown:**
+- Student list view with quick access to records
+- Summary statistics and overview
+- Navigation menu for different sections
+- Quick action buttons for common operations
 
-3. Performance Analytics
-   [Screenshot: Grade analytics and performance charts]
+---
 
-4. Student Details
-   [Screenshot: Student detail view with all grades]
-```
+### 2. Grade Entry Form
+Interface for entering and updating student grades across different subjects.
+
+![Grade Entry Form](./Screenshots/02_grade_entry_form.png)
+
+**Features shown:**
+- Subject selection dropdown
+- Grade input fields with validation
+- Real-time calculation of averages
+- Save and cancel buttons for grade management
+- Subject-wise grade tracking
+
+---
+
+### 3. Performance Analytics
+Comprehensive analytics dashboard showing student performance trends and comparisons.
+
+![Performance Analytics](./Screenshots/03_performance_analytics.png)
+
+**Features shown:**
+- Performance charts and graphs
+- Subject-wise comparison
+- Student performance trends
+- Statistical summaries
+- Export functionality for reports
+
+---
+
+### 4. Student Details
+Detailed view of individual student records with complete grade history.
+
+![Student Details](./Screenshots/04_student_details.png)
+
+**Features shown:**
+- Complete student information
+- Grade history by subject
+- Performance metrics
+- Subject-wise breakdown
+- Actions for editing or updating records
 
 ## 🧪 Testing
 
